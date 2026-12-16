@@ -1,0 +1,65 @@
+<!--
+SPDX-FileCopyrightText: 2026 Froststrap
+
+SPDX-License-Identifier: MPL-2.0
+-->
+
+<UserControl x:Class="Awakestrap.UI.Elements.Settings.Pages.GlobalSettings.GlobalSettingsEditor"
+             xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
+             xmlns:model="using:Awakestrap.Models"
+             xmlns:controls="using:Awakestrap.UI.Elements.Controls"
+             xmlns:l="using:Awakestrap.UI.Localisation"
+             xmlns:local="using:Awakestrap.UI.Elements.Settings.Pages.GlobalSettings"
+             x:DataType="local:GlobalSettingsEditor">
+
+    <Grid RowDefinitions="Auto,*" Margin="14">
+        <Grid Grid.Row="0" Margin="0,0,0,10">
+            <TextBox Name="SearchTextBox"
+                     VerticalContentAlignment="Center"
+                     PlaceholderText="Search settings..."
+                     TextChanged="SearchTextBox_TextChanged">
+                <TextBox.InnerLeftContent>
+                    <ic:Lucide Height="16" Width="16" Icon="Search" Margin="10,0,0,0" VerticalAlignment="Center" />
+                </TextBox.InnerLeftContent>
+            </TextBox>
+        </Grid>
+
+        <controls:AotDataGrid Grid.Row="1" Name="DataGrid" SelectionMode="Single">
+            <controls:AotDataGrid.Columns>
+                <controls:AotDataGridColumn Header="{l:Tr Common_Name}" Width="*">
+                    <controls:AotDataGridColumn.CellTemplate>
+                        <DataTemplate x:DataType="model:GlobalSetting">
+                            <TextBlock Text="{Binding Name}" VerticalAlignment="Center" Margin="6,0" />
+                        </DataTemplate>
+                    </controls:AotDataGridColumn.CellTemplate>
+                </controls:AotDataGridColumn>
+
+                <controls:AotDataGridColumn Header="{l:Tr Common_Value}" Width="150">
+                    <controls:AotDataGridColumn.CellTemplate>
+                        <DataTemplate x:DataType="model:GlobalSetting">
+                            <controls:EditableText Text="{Binding Value}" IsEnabled="{Binding !IsVector}" Committed="Value_Committed" />
+                        </DataTemplate>
+                    </controls:AotDataGridColumn.CellTemplate>
+                </controls:AotDataGridColumn>
+
+                <controls:AotDataGridColumn Header="{l:Tr Menu_GBSEditor_VectorX}" Width="100">
+                    <controls:AotDataGridColumn.CellTemplate>
+                        <DataTemplate x:DataType="model:GlobalSetting">
+                            <controls:EditableText Text="{Binding VectorX}" IsEnabled="{Binding IsVector}" Committed="VectorX_Committed" />
+                        </DataTemplate>
+                    </controls:AotDataGridColumn.CellTemplate>
+                </controls:AotDataGridColumn>
+
+                <controls:AotDataGridColumn Header="{l:Tr Menu_GBSEditor_VectorY}" Width="100">
+                    <controls:AotDataGridColumn.CellTemplate>
+                        <DataTemplate x:DataType="model:GlobalSetting">
+                            <controls:EditableText Text="{Binding VectorY}" IsEnabled="{Binding IsVector}" Committed="VectorY_Committed" />
+                        </DataTemplate>
+                    </controls:AotDataGridColumn.CellTemplate>
+                </controls:AotDataGridColumn>
+            </controls:AotDataGrid.Columns>
+        </controls:AotDataGrid>
+    </Grid>
+</UserControl>

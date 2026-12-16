@@ -1,0 +1,43 @@
+<!--
+SPDX-FileCopyrightText: 2026 Froststrap
+
+SPDX-License-Identifier: MPL-2.0
+-->
+
+<UserControl
+    xmlns="https://github.com/avaloniaui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:controls="using:Awakestrap.UI.Elements.Controls"
+    xmlns:vm="using:Awakestrap.UI.ViewModels.Onboarding"
+    x:Class="Awakestrap.UI.Elements.Onboarding.Pages.Page6"
+    x:DataType="vm:Page6ViewModel"
+    >
+
+    <ScrollViewer>
+        <StackPanel Spacing="16" Margin="0,0,16,0">
+            <TextBlock
+                Text="Please take the time to read our FAQ that will most likely answer your question. If your question is still not answered feel free to join our Discord."
+                TextWrapping="Wrap"
+                Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                Margin="0,0,0,8"
+                />
+
+            <ItemsControl ItemsSource="{Binding FaqItems}">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="vm:FaqItem">
+                        <controls:CardExpander
+                            Header="{Binding Question}"
+                            IsExpanded="{Binding IsExpanded, Mode=TwoWay}"
+                            >
+                            <controls:MarkdownTextBlock
+                                MarkdownText="{Binding Answer}"
+                                TextWrapping="Wrap"
+                                Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                />
+                        </controls:CardExpander>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

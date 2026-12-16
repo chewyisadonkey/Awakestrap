@@ -1,0 +1,36 @@
+﻿// SPDX-FileCopyrightText: 2026 Froststrap
+//
+// SPDX-License-Identifier: MPL-2.0
+
+using Avalonia.Input;
+using Avalonia.Interactivity;
+using Awakestrap.UI.Utility;
+using Awakestrap.UI.ViewModels.Dialogs;
+
+namespace Awakestrap.UI.Elements.Dialogs;
+
+internal sealed partial class PrivateServerJoinDialog : Base.AvaloniaWindow
+{
+    protected override bool ApplyTopPadding => false;
+
+    public PrivateServerJoinDialog()
+    {
+        InitializeComponent();
+    }
+
+    public PrivateServerJoinDialog(PrivateServerJoinDialogViewModel viewModel) : this()
+    {
+        DataContext = viewModel;
+    }
+
+    private void OnCloseClicked(object? sender, RoutedEventArgs e) => Close();
+
+    private void OnHeaderPointerPressed(object? sender, PointerPressedEventArgs e) =>
+        TitleBarDrag.HandlePointerPressed(this, e);
+
+    protected override void OnClosed(EventArgs e)
+    {
+        base.OnClosed(e);
+        (DataContext as IDisposable)?.Dispose();
+    }
+}

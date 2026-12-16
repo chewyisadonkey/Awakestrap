@@ -1,0 +1,41 @@
+<!--
+SPDX-FileCopyrightText: 2026 Froststrap
+
+SPDX-License-Identifier: MPL-2.0
+-->
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:ui="using:Awakestrap.UI.Elements.Controls"
+             xmlns:models="using:Awakestrap.UI.ViewModels"
+             xmlns:dmodels="using:Awakestrap.UI.ViewModels.About"
+             xmlns:l="using:Awakestrap.UI.Localisation"
+             x:DataType="dmodels:LicensesViewModel"
+             x:Class="Awakestrap.UI.Elements.About.Pages.LicensesPage">
+
+    <ScrollViewer
+        Grid.Row="1"
+        VerticalScrollBarVisibility="Hidden"
+        IsScrollInertiaEnabled="True"
+    >
+        <StackPanel Margin="8">
+            <ItemsControl ItemsSource="{Binding Licenses}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <UniformGrid Columns="3" />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="dmodels:LicenseItem">
+                        <ui:CardAction Margin="4,2" Icon="Copyright"
+                                       Header="{Binding Header}"
+                                       Description="{Binding Description}"
+                                       Command="{x:Static models:GlobalViewModel.OpenWebpageCommand}"
+                                       CommandParameter="{Binding Url}" />
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

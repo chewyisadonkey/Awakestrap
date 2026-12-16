@@ -1,0 +1,120 @@
+// SPDX-FileCopyrightText: 2026 Froststrap
+//
+// SPDX-License-Identifier: MPL-2.0
+
+using Avalonia.Input;
+using System.ComponentModel;
+using System.Reflection;
+using Avalonia.Controls;
+using FluentAvalonia.UI.Controls;
+using Awakestrap.UI.Elements.About.Pages;
+using Awakestrap.UI.Utility;
+using Awakestrap.UI.ViewModels.About;
+
+namespace Awakestrap.UI.Elements.About
+{
+    internal sealed partial class MainWindow : Base.AvaloniaWindow
+    {
+        private readonly MainWindowViewModel? _viewModel;
+
+        protected override bool ApplyTopPadding => false;
+
+        public MainWindow()
+        {
+            _viewModel = new MainWindowViewModel();
+            DataContext = _viewModel;
+            Closed += (_, _) => App.AboutOpen = false;
+
+            InitializeComponent();
+
+            Loaded += (_, _) => NavView.IsPaneOpen = false;
+
+            App.FrostRPC?.SetDialog("About");
+
+            _viewModel.PropertyChanged += OnViewModelPropertyChanged;
+
+            _viewModel.NavigateToAboutCommand.Execute(null);
+
+            UpdateSelectedNavigationViewItem(_viewModel.SelectedPage);
+        }
+
+        private void OnViewModelPropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (_viewModel == null) return;
+
+            switch (e.PropertyName)
+            {
+            case nameof(MainWindowViewModel.CurrentPage):
+                UpdatePageView(_viewModel.CurrentPage);
+                break;
+            case nameof(MainWindowViewModel.SelectedPage):
+                UpdateSelectedNavigationViewItem(_viewModel.SelectedPage);
+                break;
+            default:
+                break;
+            }
+        }
+
+        private void UpdatePageView(object? viewModel)
+        {
+            var pageControl = this.FindControl<TransitioningContentControl>("PageContentControl");
+            if (pageControl == null)
+                return;
+
+            if (viewModel == null)
+                return;
+
+            var view = ResolveViewForViewModel(viewModel);
+            if (view != null)
+            {
+                view.DataContext = viewModel;
+                pageControl.Content = view;
+            }
+        }
+
+        private static Control? ResolveViewForViewModel(object viewModel) => viewModel switch
+        {
+            AboutViewModel => new AboutPage(),
+            LicensesViewModel => new LicensesPage(),
+            _ => null
+        };
+
+        private void ToggleSidebar(object? sender, Avalonia.Interactivity.RoutedEventArgs e) =>
+            NavView.IsPaneOpen = !NavView.IsPaneOpen;
+
+        private void UpdateSelectedNavigationViewItem(string selectedTag)
+        {
+            var navView = this.FindControl<FANavigationView>("NavView");
+            if (navView == null) return;
+
+            foreach (var item in navView.MenuItems) if (item is FANavigationViewItem navItem && navItem.Tag is string tag)
+            {
+                if (tag == selectedTag)
+                {
+                    navView.SelectedItem = navItem;
+                    return;
+                }
+            }
+        }
+
+        private void TitleBarGrid_PointerPressed(object sender, PointerPressedEventArgs e) =>
+            TitleBarDrag.HandlePointerPressed(this, e);
+
+        private void NavView_ItemInvoked(object? sender, FANavigationViewItemInvokedEventArgs e)
+        {
+            if (!(e.InvokedItemContainer is FANavigationViewItem navItem && navItem.Tag is string tag))
+                return;
+
+            switch (tag)
+            {
+                case "about":
+                    _viewModel?.NavigateToAboutCommand.Execute(null);
+                    break;
+
+                case "licenses":
+                    _viewModel?.NavigateToLicensesCommand.Execute(null);
+                    break;
+            }
+        }
+    }
+}

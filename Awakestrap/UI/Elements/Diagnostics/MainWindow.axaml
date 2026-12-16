@@ -1,0 +1,74 @@
+<!--
+SPDX-FileCopyrightText: 2026 Froststrap
+
+SPDX-License-Identifier: MPL-2.0
+-->
+
+<base:AvaloniaWindow xmlns="https://github.com/avaloniaui"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:gv="using:Awakestrap.UI.ViewModels"
+                     xmlns:base="using:Awakestrap.UI.Elements.Base"
+                     xmlns:l="using:Awakestrap.UI.Localisation"
+                     xmlns:vm="using:Awakestrap.UI.ViewModels.Diagnostics"
+                     xmlns:controls="using:Awakestrap.UI.Elements.Controls"
+                     x:Class="Awakestrap.UI.Elements.Diagnostics.MainWindow"
+                     x:DataType="vm:MainWindowViewModel"
+                     Title="Diagnostics"
+                     WindowDecorationsTheme="{StaticResource SettingsWindowDecorationsTheme}"
+                     MinWidth="600" Width="740" Height="520"
+                     WindowStartupLocation="CenterScreen" CanResize="True">
+    <Grid RowDefinitions="Auto,*">
+        <Panel Grid.Row="0"
+               Height="{x:Static gv:GlobalViewModel.TitlebarHeight}"
+               Background="Transparent"
+               PointerPressed="TitleBarGrid_PointerPressed"
+               IsVisible="{x:Static gv:GlobalViewModel.IsWindowsOrMacOS}" />
+        <ScrollViewer Grid.Row="1"
+                      Background="{DynamicResource ControlFillColorDefaultBrush}"
+                      VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="14,10">
+                <controls:SectionHeader
+                    Title="{l:Tr Menu_Diagnostics_Logs_Title}"
+                    Margin="0,4,0,4" />
+                <controls:CardAction
+                    Icon="Folder"
+                    Header="{l:Tr Menu_Diagnostics_AwakestrapLogs_Title}"
+                    Description="{l:Tr Menu_Diagnostics_AwakestrapLogs_Description}"
+                    Command="{Binding OpenAwakestrapLogsCommand}" />
+                <controls:CardAction
+                    Icon="Folder"
+                    Header="{l:Tr Menu_Diagnostics_RobloxLogs_Title}"
+                    Description="{l:Tr Menu_Diagnostics_RobloxLogs_Description}"
+                    Command="{Binding OpenRobloxLogsCommand}" />
+
+                <controls:SectionHeader Title="{l:Tr Menu_Diagnostics_Clients_Title}" />
+                <controls:OptionControl
+                    Header="{l:Tr Common_Player}"
+                    Description="{Binding PlayerClient}" />
+                <controls:OptionControl
+                    Header="{l:Tr Common_Studio}"
+                    Description="{Binding StudioClient}" />
+
+                <controls:SectionHeader Title="{l:Tr Menu_Diagnostics_Screenshot_Title}" />
+                <controls:OptionControl
+                    Header="{l:Tr Menu_Diagnostics_Screenshot_Header}"
+                    Description="{l:Tr Menu_Diagnostics_Screenshot_Description}">
+                    <StackPanel Spacing="4" HorizontalAlignment="Right">
+                        <Button
+                            Classes="accent"
+                            HorizontalAlignment="Right"
+                            Command="{Binding TakeScreenshotCommand}"
+                            CommandParameter="{Binding $parent[Window]}"
+                            Content="{l:Tr Menu_Diagnostics_Screenshot_Button}" />
+                        <TextBlock
+                            HorizontalAlignment="Right"
+                            FontSize="12"
+                            IsVisible="{Binding HasScreenshotStatus}"
+                            Text="{Binding ScreenshotStatus}"
+                            Foreground="{DynamicResource TextFillColorSecondaryBrush}" />
+                    </StackPanel>
+                </controls:OptionControl>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</base:AvaloniaWindow>

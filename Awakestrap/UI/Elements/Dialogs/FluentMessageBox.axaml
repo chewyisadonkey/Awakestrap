@@ -1,0 +1,40 @@
+﻿<!--
+SPDX-FileCopyrightText: 2026 Froststrap
+
+SPDX-License-Identifier: MPL-2.0
+-->
+
+<base:AvaloniaWindow x:Class="Awakestrap.UI.Elements.Dialogs.FluentMessageBox"
+        xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:base="using:Awakestrap.UI.Elements.Base"
+        xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
+        xmlns:md="using:Awakestrap.UI.Elements.Controls"
+        Title="Awakestrap"
+        MinWidth="340" MaxWidth="520" SizeToContent="WidthAndHeight" CanResize="False"
+        WindowStartupLocation="CenterScreen">
+
+    <StackPanel x:Name="RootPanel" Spacing="20">
+        <Grid ColumnDefinitions="Auto,*">
+            <ic:Lucide x:Name="IconImage" Grid.Column="0" Width="32" Height="32"
+                       Margin="0,0,14,0" VerticalAlignment="Top" StrokeThickness="2" />
+
+            <md:MarkdownTextBlock x:Name="MessageMarkdownTextBlock" Grid.Column="1"
+                                     VerticalAlignment="Center"
+                                     TextWrapping="Wrap"
+                                     Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+        </Grid>
+
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+            <StackPanel.Styles>
+                <Style Selector="Button">
+                    <Setter Property="Height" Value="36" />
+                    <Setter Property="VerticalContentAlignment" Value="Center" />
+                </Style>
+            </StackPanel.Styles>
+            <Button x:Name="ButtonOne" MinWidth="88" Classes="accent" Content="Button 1" IsVisible="False" />
+            <Button x:Name="ButtonTwo" MinWidth="88" Content="Button 2" IsVisible="False" />
+            <Button x:Name="ButtonThree" MinWidth="88" Content="Button 3" IsVisible="False" />
+        </StackPanel>
+    </StackPanel>
+</base:AvaloniaWindow>

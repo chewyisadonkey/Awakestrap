@@ -1,0 +1,17 @@
+﻿<!--
+SPDX-FileCopyrightText: 2026 Froststrap
+
+SPDX-License-Identifier: MPL-2.0
+-->
+
+<Solution>
+  <Project Path="./backend/backend.csproj" />
+  <Project Path="./backend/velopack/src/lib-csharp/Velopack.csproj" />
+  <Project Path="./Awakestrap/Awakestrap.csproj" />
+  <Project Path="./Awakestrap.Core/Awakestrap.Core.csproj" />
+  <Project Path="./Awakestrap.Localisation/Awakestrap.Localisation.csproj" />
+  <Project Path="./FluentAvalonia/FluentAvalonia.csproj" />
+  <Properties Name="ExtensibilityGlobals" Scope="PostLoad">
+    <Property Name="RESX_NeutralResourcesLanguage" Value="en-GB" />
+  </Properties>
+</Solution>

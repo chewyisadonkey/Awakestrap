@@ -1,0 +1,57 @@
+﻿<!--
+SPDX-FileCopyrightText: 2026 Froststrap
+
+SPDX-License-Identifier: MPL-2.0
+-->
+
+<base:AvaloniaWindow x:Class="Awakestrap.UI.Elements.Dialogs.ConnectivityDialog"
+                     xmlns="https://github.com/avaloniaui"
+                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                     xmlns:base="using:Awakestrap.UI.Elements.Base"
+                     xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
+                     xmlns:md="using:Awakestrap.UI.Elements.Controls"
+                     xmlns:l="using:Awakestrap.UI.Localisation"
+                     Width="480"
+                     SizeToContent="Height"
+                     Title="{l:Tr Dialog_Connectivity_Title}"
+                     WindowStartupLocation="CenterScreen">
+
+    <Grid RowDefinitions="*,Auto">
+        <Grid Grid.Row="0" Margin="16" ColumnDefinitions="Auto,*">
+            <ic:Lucide x:Name="IconImage" Grid.Column="0" Width="32" Height="32"
+                       Margin="0,0,15,0" VerticalAlignment="Top" StrokeThickness="2" />
+
+            <StackPanel Grid.Column="1">
+                <TextBlock x:Name="TitleTextBlock" Text="? is unable to connect to ?"
+                           FontSize="18" TextWrapping="Wrap" />
+
+                <md:MarkdownTextBlock x:Name="DescriptionMarkdownTextBlock"
+                                      MarkdownText="?" Margin="0,16,0,0"
+                                      TextWrapping="Wrap" />
+
+                <TextBlock Text="{l:Tr Dialog_Connectivity_MoreInfo}"
+                           Margin="0,16,0,0" TextWrapping="Wrap" />
+
+                <TextBox x:Name="ErrorTextBox" Padding="8" Margin="0,8,0,0"
+                         FontFamily="Courier New" IsReadOnly="True"
+                         AcceptsReturn="True" TextWrapping="Wrap"
+                         ScrollViewer.VerticalScrollBarVisibility="Auto"
+                         Height="120" />
+            </StackPanel>
+        </Grid>
+
+        <Border Grid.Row="1" Padding="15" Background="{DynamicResource ControlFillColorDefaultBrush}">
+            <Grid>
+                <TextBlock x:Name="VersionText"
+                           VerticalAlignment="Center"
+                           HorizontalAlignment="Left"
+                           Foreground="{DynamicResource TextFillColorTertiaryBrush}"
+                           FontSize="14" />
+                <Button x:Name="CloseButton"
+                        MinWidth="100"
+                        Content="{l:Tr Common_Close}"
+                        HorizontalAlignment="Right" />
+            </Grid>
+        </Border>
+    </Grid>
+</base:AvaloniaWindow>

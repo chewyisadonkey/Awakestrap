@@ -1,0 +1,158 @@
+﻿<!--
+SPDX-FileCopyrightText: 2026 Froststrap
+
+SPDX-License-Identifier: MPL-2.0
+-->
+
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
+        xmlns:controls="using:Awakestrap.UI.Elements.Controls">
+
+    <Style Selector="controls|CardExpander">
+        <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ControlElevationBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <controls:Card Name="PART_RootCard"
+                               Background="{TemplateBinding Background}"
+                               BorderBrush="{TemplateBinding BorderBrush}"
+                               BorderThickness="{TemplateBinding BorderThickness}"
+                               Padding="0"
+                               Margin="0,4">
+                    <StackPanel>
+                        <ToggleButton Name="HeaderButton"
+                                      MinHeight="{DynamicResource SettingsRowHeaderMinHeight}"
+                                      Padding="16,12"
+                                      Background="Transparent"
+                                      BorderThickness="0"
+                                      HorizontalAlignment="Stretch"
+                                      IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+                            <ToggleButton.Template>
+                                <ControlTemplate>
+                                    <Border Background="{TemplateBinding Background}"
+                                            Padding="{TemplateBinding Padding}">
+                                        <Grid ColumnDefinitions="*,Auto,Auto"
+                                              RowDefinitions="Auto,Auto"
+                                              VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding $parent[controls:CardExpander].Header}"
+                                                       VerticalAlignment="Center"
+                                                       FontSize="14"
+                                                       FontWeight="SemiBold"
+                                                       Foreground="{DynamicResource TextFillColorPrimaryBrush}"
+                                                       TextWrapping="Wrap" />
+                                            <controls:MarkdownTextBlock Grid.Row="1"
+                                                                        Margin="0,3,0,0"
+                                                                        MarkdownText="{Binding $parent[controls:CardExpander].Description}"
+                                                                        FontSize="12"
+                                                                        Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                                                        IsVisible="{Binding $parent[controls:CardExpander].Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}}"/>
+
+                                            <ContentPresenter Grid.Column="1"
+                                                              Grid.RowSpan="{Binding $parent[controls:CardExpander].Description, Converter={x:Static controls:RowLayout.SpanForDescription}}"
+                                                              Content="{Binding $parent[controls:CardExpander].HeaderContent}"
+                                                              Margin="0,0,12,0"
+                                                              VerticalAlignment="Center" />
+
+                                            <ic:Lucide Name="ExpanderIcon"
+                                                       Icon="ChevronDown"
+                                                       Width="14"
+                                                       Height="14"
+                                                       Grid.Column="2"
+                                                       Grid.RowSpan="{Binding $parent[controls:CardExpander].Description, Converter={x:Static controls:RowLayout.SpanForDescription}}"
+                                                       VerticalAlignment="Center">
+                                                <ic:Lucide.Transitions>
+                                                    <Transitions>
+                                                        <TransformOperationsTransition Property="RenderTransform" Duration="0:0:0.2" Easing="CubicEaseOut"/>
+                                                    </Transitions>
+                                                </ic:Lucide.Transitions>
+                                            </ic:Lucide>
+                                        </Grid>
+                                    </Border>
+                                </ControlTemplate>
+                            </ToggleButton.Template>
+                        </ToggleButton>
+
+                        <Border Name="PART_ContentContainer"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                ClipToBounds="True">
+                            <controls:ExpanderContentPanel>
+                                <ContentPresenter Name="PART_ContentPresenter" Padding="16" />
+                            </controls:ExpanderContentPanel>
+                        </Border>
+                    </StackPanel>
+                </controls:Card>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <Style Selector="controls|CardExpander[IsExpanded=True] ic|Lucide#ExpanderIcon">
+        <Setter Property="RenderTransform" Value="rotate(180deg)" />
+    </Style>
+
+    <Style Selector="controls|CardExpander[IsExpanded=True] Border#PART_ContentContainer">
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+    </Style>
+
+    <Style Selector="controls|CardExpander[IsExpanded=False] Border#PART_ContentContainer">
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+
+    <Style Selector="controls|CardExpander.NoUserExpansion">
+        <Setter Property="Background" Value="{DynamicResource ControlFillColorDefaultBrush}" />
+        <Setter Property="BorderBrush" Value="{DynamicResource ControlElevationBorderBrush}" />
+        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="Template">
+            <ControlTemplate>
+                <controls:Card Name="ContentBorder" Background="{TemplateBinding Background}"
+                               BorderBrush="{TemplateBinding BorderBrush}"
+                               BorderThickness="{TemplateBinding BorderThickness}"
+                               Padding="0" Margin="0,4">
+                    <StackPanel>
+                        <Border Padding="16,12" MinHeight="{DynamicResource SettingsRowHeaderMinHeight}" Background="Transparent">
+                            <Grid ColumnDefinitions="*, Auto"
+                                  RowDefinitions="Auto,Auto"
+                                  VerticalAlignment="Center">
+                                <ContentPresenter Content="{TemplateBinding Header}"
+                                                  VerticalAlignment="Center"
+                                                  FontSize="14"
+                                                  FontWeight="SemiBold"
+                                                  Foreground="{DynamicResource TextFillColorPrimaryBrush}" />
+                                <controls:MarkdownTextBlock Grid.Row="1"
+                                                            Margin="0,3,0,0"
+                                                            MarkdownText="{TemplateBinding Description}"
+                                                            FontSize="12"
+                                                            TextWrapping="Wrap"
+                                                            Foreground="{DynamicResource TextFillColorSecondaryBrush}"
+                                                            IsVisible="{TemplateBinding Description, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+                                <ContentPresenter Grid.Column="1"
+                                                  Grid.RowSpan="{TemplateBinding Description, Converter={x:Static controls:RowLayout.SpanForDescription}}"
+                                                  Content="{TemplateBinding HeaderContent}"
+                                                  VerticalAlignment="Center"
+                                                  HorizontalAlignment="Right"
+                                                  Margin="16,0,0,0" />
+                            </Grid>
+                        </Border>
+
+                        <Border Name="PART_ContentContainer"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                ClipToBounds="True">
+                            <controls:ExpanderContentPanel>
+                                <ContentPresenter Name="PART_ContentPresenter" Padding="16" />
+                            </controls:ExpanderContentPanel>
+                        </Border>
+                    </StackPanel>
+                </controls:Card>
+            </ControlTemplate>
+        </Setter>
+    </Style>
+
+    <Style Selector="controls|CardExpander.NoUserExpansion[IsExpanded=True] Border#PART_ContentContainer">
+        <Setter Property="BorderThickness" Value="0,1,0,0" />
+    </Style>
+
+    <Style Selector="controls|CardExpander.NoUserExpansion[IsExpanded=False] Border#PART_ContentContainer">
+        <Setter Property="BorderThickness" Value="0" />
+    </Style>
+</Styles>

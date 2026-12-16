@@ -1,0 +1,32 @@
+// SPDX-FileCopyrightText: 2026 Froststrap
+//
+// SPDX-License-Identifier: MPL-2.0
+
+using Avalonia.Controls;
+using Awakestrap.UI.ViewModels.Settings;
+
+namespace Awakestrap.UI.Elements.Settings.Pages
+{
+    /// <summary>
+    /// Implementation of IDialogService for FastFlags editing
+    /// </summary>
+    internal sealed class FastFlagsDialogService(MainWindowViewModel mainVm) : IDialogService
+    {
+        private readonly MainWindowViewModel _mainVm = mainVm ?? throw new ArgumentNullException(nameof(mainVm));
+
+        public Task OpenFastFlagEditorAsync()
+        {
+            _mainVm.NavigateToFastFlagEditorCommand.Execute(null);
+            return Task.CompletedTask;
+        }
+    }
+
+    internal sealed partial class FastFlagsPage : UserControl
+    {
+        public FastFlagsPage()
+        {
+            InitializeComponent();
+            MainWindow.OnShown(this, () => App.FrostRPC?.SetPage("FastFlags Settings"));
+        }
+    }
+}

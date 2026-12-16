@@ -1,0 +1,81 @@
+﻿<!--
+SPDX-FileCopyrightText: 2026 Froststrap
+
+SPDX-License-Identifier: MPL-2.0
+-->
+
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:Awakestrap.UI.ViewModels.Onboarding"
+             xmlns:gv="using:Awakestrap.UI.ViewModels"
+             xmlns:l="using:Awakestrap.UI.Localisation"
+             xmlns:ic="clr-namespace:LucideAvalonia;assembly=LucideAvalonia"
+             xmlns:controls="using:Awakestrap.UI.Elements.Controls"
+             x:Class="Awakestrap.UI.Elements.Onboarding.Pages.Page5"
+             x:DataType="vm:Page5ViewModel">
+
+    <ScrollViewer>
+        <StackPanel Margin="14">
+            <StackPanel Orientation="Vertical" Spacing="8" HorizontalAlignment="Center" Margin="0,0,0,12">
+                <ic:Lucide x:Name="HeaderIcon"
+                           Icon="Link2"
+                           Width="70"
+                           Height="70"
+                           HorizontalAlignment="Center"
+                           StrokeBrush="{DynamicResource TextFillColorPrimaryBrush}"
+                           StrokeThickness="1.5">
+                    <ic:Lucide.Transitions>
+                        <Transitions>
+                            <DoubleTransition Property="Opacity" Duration="0:0:0.5" Easing="CubicEaseInOut" />
+                        </Transitions>
+                    </ic:Lucide.Transitions>
+                </ic:Lucide>
+                <TextBlock Text="{l:Tr Common_Shortcuts}"
+                           FontSize="20"
+                           FontWeight="SemiBold"
+                           HorizontalAlignment="Center"
+                           Margin="0,10,0,0" />
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{l:Tr Menu_Shortcuts_General_Description}" TextAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,8" />
+
+                <UniformGrid Rows="1" ColumnSpacing="6" Margin="0,0,4,0">
+                    <controls:ToggleOption
+                        x:Name="DesktopOption"
+                        Header="{l:Tr Common_Shortcuts_Desktop}"
+                        IsChecked="{Binding DesktopIconTask.NewState}" />
+
+                    <controls:ToggleOption
+                        x:Name="StartMenuOption"
+                        IsVisible="{x:Static gv:GlobalViewModel.IsWindows}"
+                        Header="{l:Tr Common_Shortcuts_StartMenu}"
+                        IsChecked="{Binding StartMenuIconTask.NewState}" />
+                </UniformGrid>
+
+                <Border Height="8" />
+
+                <TextBlock Foreground="{DynamicResource TextFillColorSecondaryBrush}" Text="{l:Tr Menu_Shortcuts_Function_Description}" TextAlignment="Center" HorizontalAlignment="Center" Margin="0,0,0,8" />
+
+                <Grid ColumnDefinitions="*,*,*">
+                    <controls:ToggleOption
+                        Grid.Column="0"
+                        Margin="0,0,4,0"
+                        Header="{l:Tr LaunchMenu_LaunchRoblox}"
+                        IsChecked="{Binding PlayerIconTask.NewState}" />
+
+                    <controls:ToggleOption
+                        Grid.Column="1"
+                        Margin="4,0,4,0"
+                        Header="{l:Tr LaunchMenu_LaunchRobloxStudio}"
+                        IsChecked="{Binding StudioIconTask.NewState}" />
+
+                    <controls:ToggleOption
+                        Grid.Column="2"
+                        Margin="4,0,4,0"
+                        Header="{l:Tr Menu_Title}"
+                        IsChecked="{Binding SettingsIconTask.NewState}" />
+                </Grid>
+            </StackPanel>
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>
