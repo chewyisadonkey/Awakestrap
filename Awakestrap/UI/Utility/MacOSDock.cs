@@ -66,18 +66,28 @@ internal static class MacOSDock
         App.Logger.Debug($"Dock activation policy set to {(policy == ActivationPolicyAccessory ? "accessory (menu bar only)" : "regular")}");
     }
 
+    [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
+
     [DllImport("/usr/lib/libobjc.A.dylib", CharSet = CharSet.Ansi, BestFitMapping = false, ThrowOnUnmappableChar = true)]
     private static extern IntPtr objc_getClass(string name);
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
 
     [DllImport("/usr/lib/libobjc.A.dylib", CharSet = CharSet.Ansi, BestFitMapping = false, ThrowOnUnmappableChar = true)]
     private static extern IntPtr sel_registerName(string name);
 
+    [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
+
     [DllImport("/usr/lib/libobjc.A.dylib", EntryPoint = "objc_msgSend")]
     private static extern IntPtr objc_msgSend_ret(IntPtr receiver, IntPtr selector);
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
 
     [DllImport("/usr/lib/libobjc.A.dylib", EntryPoint = "objc_msgSend")]
     [return: MarshalAs(UnmanagedType.I1)]
     private static extern bool objc_msgSend_long(IntPtr receiver, IntPtr selector, long arg);
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
 
     [DllImport("/usr/lib/libobjc.A.dylib", EntryPoint = "objc_msgSend")]
     private static extern void objc_msgSend_bool(IntPtr receiver, IntPtr selector, [MarshalAs(UnmanagedType.I1)] bool arg);

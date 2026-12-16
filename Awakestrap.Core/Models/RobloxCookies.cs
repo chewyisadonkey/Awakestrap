@@ -4,7 +4,7 @@
 
 namespace Awakestrap.Models
 {
-    internal class RobloxCookies
+    internal sealed class RobloxCookies
     {
         [JsonPropertyName("CookiesVersion")]
         public string Version { get; set; } = null!;

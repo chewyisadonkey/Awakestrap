@@ -21,3 +21,5 @@ Releases/
 publish/
 !build/src/action/publish/
 Publish.bat
+
+build_log.txt

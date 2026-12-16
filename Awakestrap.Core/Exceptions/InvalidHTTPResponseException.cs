@@ -4,7 +4,7 @@
 
 namespace Awakestrap.Exceptions
 {
-    internal class InvalidHTTPResponseException : Exception
+    internal sealed class InvalidHTTPResponseException : Exception
     {
         public InvalidHTTPResponseException() : base() { }
 

@@ -4,7 +4,7 @@
 
 namespace Awakestrap.Exceptions
 {
-    internal class AssertionException : Exception
+    internal sealed class AssertionException : Exception
     {
         public AssertionException() : base(
             $"This is very likely just an off-chance error. Please report this first, and then start {ProjectInfo.Name} again.")

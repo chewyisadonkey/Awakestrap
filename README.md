@@ -37,6 +37,8 @@ Prerequisites:
 - .NET SDK 11
 - Rust (2024 edition toolchain, `nightly` is used for release builds)
 - The git submodules (FluentAvalonia, Velopack, virtualdisplay, mod-generator)
+- On Windows: Visual Studio 2022 Build Tools with the "Desktop development with C++"
+  workload and a Windows 11 SDK (needed to link the Rust backend)
 
 ```bash
 git clone --recurse-submodules https://github.com/Awakestrap/Awakestrap.git

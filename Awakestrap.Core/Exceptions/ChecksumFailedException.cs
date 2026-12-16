@@ -4,7 +4,7 @@
 
 namespace Awakestrap.Exceptions
 {
-    internal class ChecksumFailedException : Exception
+    internal sealed class ChecksumFailedException : Exception
     {
         public ChecksumFailedException() : base() { }
 

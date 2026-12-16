@@ -546,39 +546,63 @@ internal static class MacOSTitleBar
 
     // ── P/Invoke: ObjC runtime ─────────────────────────────
 
+    [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
+
     [DllImport("/usr/lib/libobjc.A.dylib", CharSet = CharSet.Ansi, BestFitMapping = false, ThrowOnUnmappableChar = true)]
     private static extern IntPtr objc_getClass(string name);
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
 
     [DllImport("/usr/lib/libobjc.A.dylib", CharSet = CharSet.Ansi, BestFitMapping = false, ThrowOnUnmappableChar = true)]
     private static extern IntPtr sel_registerName(string name);
 
+    [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
+
     [DllImport("/usr/lib/libobjc.A.dylib", EntryPoint = "objc_msgSend")]
     private static extern IntPtr objc_msgSend_ret(IntPtr receiver, IntPtr selector);
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
 
     [DllImport("/usr/lib/libobjc.A.dylib", EntryPoint = "objc_msgSend")]
     private static extern void objc_msgSend_arg(IntPtr receiver, IntPtr selector, IntPtr arg);
 
+    [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
+
     [DllImport("/usr/lib/libobjc.A.dylib", EntryPoint = "objc_msgSend")]
     private static extern IntPtr objc_msgSend_arg_ret(IntPtr receiver, IntPtr selector, IntPtr arg);
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
 
     [DllImport("/usr/lib/libobjc.A.dylib", EntryPoint = "objc_msgSend")]
     private static extern void objc_msgSend_bool(IntPtr receiver, IntPtr selector, [MarshalAs(UnmanagedType.I1)] bool arg);
 
+    [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
+
     [DllImport("/usr/lib/libobjc.A.dylib", EntryPoint = "objc_msgSend")]
     private static extern void objc_msgSend_long(IntPtr receiver, IntPtr selector, long arg);
 
+    [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
+
     [DllImport("/usr/lib/libobjc.A.dylib", EntryPoint = "objc_msgSend")]
     private static extern IntPtr objc_msgSend_long_ret(IntPtr receiver, IntPtr selector, long arg);
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
 
     [DllImport("/usr/lib/libobjc.A.dylib", EntryPoint = "objc_msgSend")]
     [return: MarshalAs(UnmanagedType.I1)]
     private static extern bool objc_msgSend_bool_ret(IntPtr receiver, IntPtr selector);
 
+    [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
+
     [DllImport("/usr/lib/libobjc.A.dylib", EntryPoint = "objc_msgSend")]
     private static extern CGRect objc_msgSend_rect(IntPtr receiver, IntPtr selector);
 
+    [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
+
     [DllImport("/usr/lib/libobjc.A.dylib", EntryPoint = "objc_msgSend_stret")]
     private static extern void objc_msgSend_stret(out CGRect result, IntPtr receiver, IntPtr selector);
+
+    [DefaultDllImportSearchPaths(DllImportSearchPath.SafeDirectories)]
 
     [DllImport("/usr/lib/libobjc.A.dylib", EntryPoint = "objc_msgSend")]
     private static extern void objc_msgSend_setrect(IntPtr receiver, IntPtr selector, CGRect rect);

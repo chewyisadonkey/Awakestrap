@@ -4,7 +4,7 @@
 
 namespace Awakestrap.Exceptions
 {
-    internal class HttpResponseException : Exception
+    internal sealed class HttpResponseException : Exception
     {
         public HttpResponseMessage? ResponseMessage { get; }
 

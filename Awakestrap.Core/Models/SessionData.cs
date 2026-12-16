@@ -4,7 +4,7 @@
 
 namespace Awakestrap.Models
 {
-    internal class SessionData
+    internal sealed class SessionData
     {
         public int ProcessId { get; set; }
 

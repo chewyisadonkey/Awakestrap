@@ -4,7 +4,7 @@
 
 namespace Awakestrap.Exceptions
 {
-    internal class InvalidChannelException : Exception
+    internal sealed class InvalidChannelException : Exception
     {
         public HttpStatusCode? StatusCode { get; }
 

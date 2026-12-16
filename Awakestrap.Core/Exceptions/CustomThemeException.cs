@@ -4,7 +4,7 @@
 
 namespace Awakestrap.Exceptions
 {
-    internal class CustomThemeException : Exception
+    internal sealed class CustomThemeException : Exception
     {
         /// <summary>
         /// The exception message in English (for logging)

@@ -4,7 +4,7 @@
 
 namespace Awakestrap.Models
 {
-    internal class PlaceInfo(long id, long universeId, string name, string? thumbnailUrl)
+    internal sealed class PlaceInfo(long id, long universeId, string name, string? thumbnailUrl)
     {
         public long Id { get; set; } = id;
         public long UniverseId { get; set; } = universeId;
