@@ -172,7 +172,7 @@ buildDotnetModule {
 
   meta = {
     description = "A cross-platform Roblox bootstrapper, focused on performance and customization.";
-    homepage = "https://awakestrap.xyz/";
+    homepage = "https://github.com/Awakestrap/Awakestrap";
     license = lib.licenses.mpl20;
     mainProgram = "awakestrap";
     platforms = [

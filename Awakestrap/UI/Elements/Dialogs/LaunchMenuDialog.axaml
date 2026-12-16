@@ -80,14 +80,14 @@ SPDX-License-Identifier: MPL-2.0
 
                 <controls:IconButton
                     Grid.Column="1"
-                    Icon="MessageCircleMore"
-                    Content="Discord"
+                    Icon="Globe"
+                    Content="{l:Tr Common_GitHub}"
                     CornerRadius="8"
                     Height="56"
                     BorderThickness="0"
                     IconSize="24"
                     Command="{x:Static models:GlobalViewModel.OpenWebpageCommand}"
-                    CommandParameter="https://discord.gg/KdR9vpRcUN"
+                    CommandParameter="https://github.com/Awakestrap/Awakestrap"
                     Padding="12,10" />
             </Grid>
         </StackPanel>

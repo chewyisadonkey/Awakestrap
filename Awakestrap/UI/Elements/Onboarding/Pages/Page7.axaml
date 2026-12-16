@@ -72,10 +72,10 @@ SPDX-License-Identifier: MPL-2.0
                                      Grid.Column="0"
                                      Margin="0,0,4,0" />
 
-                <controls:CardAction Header="Discord"
-                                     Icon="MessageCircleMore"
+                <controls:CardAction Header="{l:Tr Common_GitHub}"
+                                     Icon="Globe"
                                      Command="{x:Static models:GlobalViewModel.OpenWebpageCommand}"
-                                     CommandParameter="https://discord.gg/KdR9vpRcUN"
+                                     CommandParameter="https://github.com/Awakestrap/Awakestrap"
                                      Grid.Row="2"
                                      Grid.Column="1"
                                      Margin="4,0,0,0" />

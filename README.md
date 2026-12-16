@@ -57,6 +57,14 @@ On Linux, the flake at the repository root provides a development shell: `nix de
 The upstream build guide at <https://docs.froststrap.xyz/docs/contributing/build-from-source>
 still documents the dependency list and output layout.
 
+The application icon, wordmark banners, and installer artwork are generated from
+`scripts/generate-brand-assets.py` (requires Pillow). Run it if you change the branding:
+
+```bash
+python -m pip install pillow
+python scripts/generate-brand-assets.py
+```
+
 ## Download (not published yet)
 
 | System | Planned package |

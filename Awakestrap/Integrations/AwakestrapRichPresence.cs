@@ -130,7 +130,7 @@ namespace Awakestrap.Integrations
                 Buttons =
                 [
                     new Button { Label = "GitHub", Url = "https://github.com/Awakestrap/Awakestrap" },
-                    new Button { Label = "Discord", Url = "https://discord.gg/KdR9vpRcUN" }
+                    new Button { Label = "GitHub", Url = "https://github.com/Awakestrap/Awakestrap" }
                 ]
             };
 
