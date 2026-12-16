@@ -162,6 +162,81 @@ def banner(width=2048, height=443, dark=True, logo_size=330):
     return img
 
 
+def msi_dialog_background(width=493, height=312):
+    """Sidebar artwork for the Windows MSI installer."""
+    img = Image.new("RGB", (width, height), (255, 255, 255))
+
+    art = Image.new("RGBA", (330, height), (0, 0, 0, 0))
+    d = ImageDraw.Draw(art, "RGBA")
+
+    for y in range(height):
+        t = y / (height - 1)
+        top, bottom = (9, 14, 33), (34, 78, 126)
+        d.line(
+            [(0, y), (330, y)],
+            fill=tuple(int(round(a + (b - a) * t)) for a, b in zip(top, bottom)),
+        )
+
+    # Stars, denser towards the top
+    stars = [
+        (18, 22, 2), (44, 56, 1), (72, 17, 1), (95, 41, 2), (124, 26, 1),
+        (150, 63, 1), (178, 15, 1), (205, 47, 2), (232, 30, 1), (258, 69, 1),
+        (286, 21, 1), (310, 52, 2), (63, 96, 1), (136, 106, 1), (244, 108, 1),
+        (300, 91, 1), (23, 116, 1), (202, 124, 1),
+    ]
+    for x, y, r in stars:
+        alpha = 150 if y < 80 else 80
+        d.ellipse([x - r, y - r, x + r, y + r], fill=(230, 240, 255, alpha))
+
+    cx, cy, sun_r = 165, 208, 54
+
+    glow = Image.new("RGBA", (330, height), (0, 0, 0, 0))
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse(
+        [cx - sun_r * 2.1, cy - sun_r * 2.1, cx + sun_r * 2.1, cy + sun_r * 2.1],
+        fill=(255, 150, 60, 110),
+    )
+    art.alpha_composite(glow.filter(ImageFilter.GaussianBlur(38)))
+
+    for i in range(9):
+        ang = math.radians(200 + i * (140 / 8))
+        x1, y1 = cx + sun_r * 1.38 * math.cos(ang), cy + sun_r * 1.38 * math.sin(ang)
+        x2, y2 = cx + sun_r * 1.82 * math.cos(ang), cy + sun_r * 1.82 * math.sin(ang)
+        d.line([(x1, y1), (x2, y2)], fill=RAY + (190,), width=7)
+        d.ellipse([x2 - 3, y2 - 3, x2 + 3, y2 + 3], fill=RAY + (190,))
+
+    sun_mask = Image.new("L", (330, height), 0)
+    ImageDraw.Draw(sun_mask).ellipse(
+        [cx - sun_r, cy - sun_r, cx + sun_r, cy + sun_r], fill=255
+    )
+    sun = Image.new("RGB", (330, height), SUN_TOP)
+    sd = ImageDraw.Draw(sun)
+    for y in range(cy - sun_r, cy + sun_r + 1):
+        t = (y - (cy - sun_r)) / (sun_r * 2)
+        sd.line(
+            [(0, y), (330, y)],
+            fill=tuple(int(round(a + (b - a) * t)) for a, b in zip(SUN_TOP, SUN_BOT)),
+        )
+    art.paste(sun.convert("RGBA"), (0, 0), sun_mask)
+
+    ground = Image.new("RGBA", (330, height), (0, 0, 0, 0))
+    ImageDraw.Draw(ground).ellipse(
+        [-95, 250, 425, 470], fill=(6, 17, 35, 255)
+    )
+    art.alpha_composite(ground)
+    d.arc(
+        [-95, 250, 425, 470],
+        start=180,
+        end=360,
+        fill=(64, 118, 170, 230),
+        width=4,
+    )
+
+    img.paste(art.convert("RGB"), (0, 0))
+    return img
+
+
+
 def main():
     resources = ROOT / "Awakestrap" / "Resources"
     bootstrapper_icons = resources / "BootstrapperIcons"
@@ -197,7 +272,7 @@ def main():
     banner(dark=True).save(docs / "awakestrap-full-dark.webp", quality=95, method=6)
     banner(dark=False).save(docs / "awakestrap-full-light.webp", quality=95, method=6)
 
-    # MSI banner strip (white, 493x58)
+    # MSI banner strip (white, 493x58) and dialog sidebar artwork
     msi = Image.new("RGBA", (493, 58), (255, 255, 255, 255))
     msi.alpha_composite(draw_logo(46), (493 - 46 - 6, 6))
     md = ImageDraw.Draw(msi)
@@ -207,7 +282,13 @@ def main():
         font=ImageFont.truetype(find_font("seguisb.ttf", "DejaVuSans-Bold.ttf"), 24),
         fill=(14, 30, 58, 255),
     )
-    msi.convert("RGB").save(build / "resource" / "msi-banner.png", optimize=True)
+    msi_rgb = msi.convert("RGB")
+    msi_rgb.save(build / "resource" / "msi-banner.png", optimize=True)
+    msi_rgb.save(build / "resource" / "msi-banner.bmp", format="BMP")
+
+    dialog = msi_dialog_background()
+    dialog.save(build / "resource" / "msi-dialogbg.png", optimize=True)
+    dialog.save(build / "resource" / "msi-dialogbg.bmp", format="BMP")
 
 
 if __name__ == "__main__":
